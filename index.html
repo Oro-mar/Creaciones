@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creaciones Orozco · Calendarios y ruletas de sorpresas</title>
+<meta name="claude:search" content="Página de un pequeño negocio de calendarios, tarjetas y cupones de descuento digitales, en español e inglés. Muestra tres productos estrella con dibujos de un calendario de puertitas, un sobre con tarjeta y un cupón, más una galería filtrable de muestras, planes y precios, y contacto por WhatsApp. Estilo elegante en vino y dorado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF7F8; --card:#FFFFFF; --ink:#2E0F20; --soft:#7A5566; --line:#F0DCE3; --field:#FCEFF3;
+  --vino:#5A1838; --vino-d:#3F0F27; --rubor:#F6D6DF; --oro:#B8893A; --oro-l:#E4C47E;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1A0B13;--card:#26121D;--ink:#FBEFF4;--soft:#D8B7C6;--line:#43243A;--field:#2E1624;--oro:#E4C47E;--rubor:#4A2236;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1A0B13;--card:#26121D;--ink:#FBEFF4;--soft:#D8B7C6;--line:#43243A;--field:#2E1624;--oro:#E4C47E;--rubor:#4A2236;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Outfit",system-ui,-apple-system,sans-serif;line-height:1.55;font-size:1.03rem;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.1;font-weight:700}
+.script{font-family:"Great Vibes","Snell Roundhand","Brush Script MT",cursive;font-weight:400}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:10px}
+
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:8px 18px}
+.marca{text-decoration:none;font-size:1.9rem;line-height:1.2;color:var(--vino)}
+:root[data-theme="dark"] .marca{color:var(--oro)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .marca{color:var(--oro)}}
+.lang{display:flex;background:var(--field);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;padding:6px 12px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--soft)}
+.lang button[aria-pressed="true"]{background:var(--vino);color:#FFF7F8}
+
+/* Hero */
+.hero{background:var(--vino);color:#FFF4F7;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(246,214,223,.22),transparent 65%);top:-200px;left:-160px}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(228,196,126,.2),transparent 65%);bottom:-200px;right:-120px}
+.hero .in{max-width:1080px;margin:0 auto;padding:42px 18px 56px;display:grid;gap:34px;align-items:center;position:relative;z-index:1}
+@media (min-width:860px){.hero .in{grid-template-columns:1fr 1fr;padding:70px 18px 80px}}
+.hero .txt{text-align:center}
+@media (min-width:860px){.hero .txt{text-align:left}}
+.hero .nombre{font-size:clamp(3.6rem,17vw,6rem);line-height:1;color:#FFF4F7;margin:0}
+.hero .nombre span{display:block;color:var(--oro-l)}
+.adorno{width:180px;height:24px;margin:12px auto 0;display:block}
+@media (min-width:860px){.adorno{margin-left:0}}
+.hero .lema{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(1.25rem,5vw,1.6rem);margin-top:10px;color:#FBE3EA}
+.hero p{max-width:38ch;margin:12px auto 0;color:#F3CFDA}
+@media (min-width:860px){.hero p{margin-left:0}}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;justify-content:center}
+@media (min-width:860px){.ctas{justify-content:flex-start}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font-weight:700;text-decoration:none;cursor:pointer;background:var(--oro-l);color:#3F0F27}
+.btn.linea{background:transparent;color:#FFF4F7;border:1.5px solid rgba(255,244,247,.5)}
+.btn.vino{background:var(--vino);color:#FFF4F7}
+:root[data-theme="dark"] .btn.vino{background:var(--oro-l);color:#3F0F27}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.vino{background:var(--oro-l);color:#3F0F27}}
+.btn:active{transform:translateY(2px)}
+
+/* Teléfonos */
+.phones{position:relative;height:330px;max-width:380px;margin:0 auto;width:100%}
+.phones .phone{position:absolute;top:20px;left:50%}
+.phones .phone:nth-child(1){transform:translateX(-118%) rotate(-10deg) scale(.88)}
+.phones .phone:nth-child(2){transform:translateX(-50%);z-index:2;top:0}
+.phones .phone:nth-child(3){transform:translateX(18%) rotate(10deg) scale(.88)}
+.phone{width:142px;aspect-ratio:9/18.5;border-radius:26px;background:#141014;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.scr{width:100%;height:100%;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 10px;position:relative}
+.scr::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:34px;height:5px;border-radius:9px;background:rgba(0,0,0,.25)}
+.scr small{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.scr .t{font-family:"Great Vibes",cursive;font-size:1.75rem;line-height:1;margin:4px 0}
+.scr .t2{font-family:"Playfair Display",serif;font-weight:700;font-size:1.05rem;line-height:1.1;margin:4px 0}
+.scr .emo{font-size:1.9rem;margin:4px 0}
+.scr .pill{margin-top:8px;font-size:.6rem;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.9);color:#2E0F20}
+.puertas{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;margin-top:8px}
+.puertas i{aspect-ratio:1/1.15;border-radius:4px;display:block}
+.cuenta{display:flex;gap:4px;margin-top:6px}
+.cuenta b{background:rgba(255,255,255,.22);border-radius:5px;padding:3px 5px;font-size:.65rem}
+
+/* Secciones */
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.sec-h{text-align:center;margin:46px 0 4px}
+.sec-h .script{font-size:2rem;color:var(--oro);display:block;line-height:1}
+.sec-h h2{font-size:clamp(1.9rem,7vw,2.6rem);margin-top:4px}
+.sec-h p{color:var(--soft);margin:8px auto 0;max-width:46ch}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 2px 6px;scrollbar-width:none;justify-content:flex-start}
+@media (min-width:620px){.chips{justify-content:center}}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--vino);color:#FFF4F7;border-color:var(--vino)}
+
+.grid{display:grid;gap:18px;margin-top:12px}
+@media (min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card[hidden]{display:none}
+.vitrina{height:250px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 60%,var(--rubor),var(--field))}
+.vitrina .phone{width:118px;transform:rotate(-4deg)}
+.card:nth-child(even) .vitrina .phone{transform:rotate(4deg)}
+.vitrina .nuevo{position:absolute;top:14px;left:14px;background:var(--vino);color:#FFF4F7;font-size:.75rem;font-weight:700;padding:4px 12px;border-radius:999px}
+.vitrina .brillo{position:absolute;font-size:1.1rem;color:var(--oro)}
+.cuerpo{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cuerpo h3{font-size:1.4rem}
+.cuerpo p{color:var(--soft);margin:0;font-size:.97rem;flex:1}
+.pie{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.precio{font-family:"Playfair Display",serif;font-weight:700;font-size:1.15rem;color:var(--vino)}
+:root[data-theme="dark"] .precio{color:var(--oro)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .precio{color:var(--oro)}}
+.ver{font-weight:700;text-decoration:none;background:var(--field);border:1px solid var(--line);padding:9px 14px;border-radius:999px;white-space:nowrap}
+
+.pasos{display:grid;gap:14px;margin-top:20px}
+@media (min-width:760px){.pasos{grid-template-columns:repeat(3,1fr)}}
+.paso{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center}
+.paso .n{font-family:"Great Vibes",cursive;font-size:2.6rem;color:var(--oro);line-height:1}
+.paso h3{font-size:1.25rem;margin-top:4px}
+.paso p{color:var(--soft);margin:6px 0 0}
+
+.bil{margin-top:40px;background:var(--vino);color:#FFF4F7;border-radius:28px;padding:30px 24px;text-align:center;position:relative;overflow:hidden}
+.bil .script{font-size:2.2rem;color:var(--oro-l);display:block;line-height:1}
+.bil h2{font-size:1.6rem;margin-top:6px}
+.bil p{margin:10px auto 0;max-width:44ch;color:#F3CFDA}
+
+.final{text-align:center;padding:50px 0 20px}
+.final .script{font-size:clamp(2.6rem,12vw,3.6rem);color:var(--vino);line-height:1}
+:root[data-theme="dark"] .final .script{color:var(--oro)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .final .script{color:var(--oro)}}
+.final p{color:var(--soft);margin:12px auto 22px;max-width:36ch}
+footer{text-align:center;color:var(--soft);font-size:.85rem;padding:24px 18px 100px}
+footer .script{font-size:1.6rem;color:var(--ink);display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Cinta de notas */
+.cinta{background:var(--oro-l);color:#3F0F27;overflow:hidden;white-space:nowrap;border-bottom:1px solid rgba(0,0,0,.08)}
+.cinta-in{display:inline-flex;animation:corre 38s linear infinite;padding:11px 0}
+.cinta-in span{font-weight:700;padding:0 22px;font-size:.98rem}
+.cinta-in > span:not(.dup)::after,.cinta-in .dup span::after{content:"✦";margin-left:22px;opacity:.6}
+@keyframes corre{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.cinta{white-space:normal}.cinta-in{animation:none;flex-wrap:wrap;justify-content:center}.cinta-in .dup{display:none!important}}
+/* Planes */
+.tabs{display:flex;justify-content:center;margin-top:18px}
+.tabs .lang button{padding:10px 20px;font-size:1rem}
+.planes{display:grid;gap:16px;margin-top:20px}
+@media (min-width:640px){.planes{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.planes{grid-template-columns:repeat(4,1fr)}}
+.plan{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:22px 20px;display:flex;flex-direction:column;position:relative}
+.plan.top{border-color:var(--oro);box-shadow:0 14px 34px rgba(90,24,56,.16)}
+.plan .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--vino);color:#FFF4F7;font-size:.75rem;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.plan .emo{font-size:1.8rem}
+.plan h3{font-size:1.35rem;margin-top:4px}
+.plan .gancho{color:var(--soft);font-style:italic;margin:4px 0 0;font-size:.95rem}
+.plan .monto{font-family:"Playfair Display",serif;font-weight:700;font-size:2.2rem;color:var(--vino);margin:12px 0 0;line-height:1}
+.plan .monto small{font-family:"Outfit",sans-serif;font-size:.85rem;font-weight:500;color:var(--soft)}
+:root[data-theme="dark"] .plan .monto{color:var(--oro)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .plan .monto{color:var(--oro)}}
+.plan ul{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:7px;flex:1}
+.plan li{padding-left:24px;position:relative;font-size:.95rem}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--oro);font-weight:700}
+.plan .btn{width:100%;padding:12px 18px}
+.mundo{margin-top:22px;background:var(--field);border:1px dashed var(--oro);border-radius:22px;padding:20px 22px;display:grid;gap:6px;text-align:center}
+.mundo h3{font-size:1.25rem}
+.mundo p{margin:0;color:var(--soft)}
+.flota{position:fixed;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:8px;background:#1FA855;color:#fff;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.flota svg{width:22px;height:22px}
+/* Sello del hero */
+.sello{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px}
+@media (min-width:860px){.sello{justify-content:flex-start}}
+.sello span{background:rgba(255,244,247,.12);border:1px solid rgba(228,196,126,.6);color:#FFF4F7;font-weight:700;font-size:.9rem;padding:7px 14px;border-radius:999px}
+/* Tres productos */
+.tres{display:grid;gap:18px;margin-top:22px}
+@media (min-width:760px){.tres{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.prod{border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--card);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 34px rgba(90,24,56,.15);transition:transform .25s}
+.prod:hover{transform:translateY(-6px)}
+.prod .esc{height:220px;display:grid;place-items:center;position:relative;overflow:hidden}
+.prod .esc::after{content:"✦";position:absolute;top:18px;right:22px;color:rgba(255,255,255,.7);font-size:1.2rem}
+.prod .tx{padding:18px 22px 22px;display:grid;gap:6px}
+.prod h3{font-size:1.55rem}
+.prod p{margin:0;color:var(--soft)}
+.prod .ir{margin-top:8px;font-weight:700;color:var(--vino)}
+:root[data-theme="dark"] .prod .ir{color:var(--oro)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .prod .ir{color:var(--oro)}}
+.p-cal .esc{background:linear-gradient(160deg,#5A1838,#2A0A1A)}
+.cal{width:184px;background:#FFF4F7;border-radius:16px;padding:10px;box-shadow:0 18px 30px rgba(0,0,0,.4);transform:rotate(-4deg);transition:transform .3s}
+.cal .mes{background:#B8893A;color:#fff;border-radius:9px;text-align:center;font-weight:700;font-size:.8rem;padding:4px;margin-bottom:8px}
+.cal .ds{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.cal .ds b{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-size:.78rem;color:#fff}
+.cal .ds b:nth-child(4n+1){background:#D7263D}.cal .ds b:nth-child(4n+2){background:#1B7A5A}.cal .ds b:nth-child(4n+3){background:#E9A93A}.cal .ds b:nth-child(4n){background:#3C5AA6}
+.cal .ds b.ab{background:#FFF4F7!important;color:#D7263D;border:1.5px dashed #B8893A;font-size:1.1rem}
+.p-tar .esc{background:linear-gradient(160deg,#F6D6DF,#FCEFF3)}
+.sobre{position:relative;width:200px;height:124px;margin-top:56px}
+.sobre .carta{position:absolute;left:16px;right:16px;bottom:34px;height:136px;background:#fff;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.12);text-align:center;padding-top:12px;color:#5A1838;transition:transform .4s}
+.sobre .carta .script{font-size:2rem;line-height:1;display:block}
+.sobre .carta small{font-weight:700;font-size:.72rem;color:#B8893A}
+.sobre .frente{position:absolute;inset:0;background:linear-gradient(180deg,#7A2550,#5A1838);border-radius:10px;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);box-shadow:0 14px 26px rgba(63,15,39,.3)}
+.sobre .lacre{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#E4C47E;color:#5A1838;display:grid;place-items:center;font-size:1rem;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.prod:hover .carta{transform:translateY(-16px)}
+.prod:hover .cal{transform:rotate(0) scale(1.04)}
+.p-cup .esc{background:linear-gradient(160deg,#E4C47E,#B8893A)}
+.cupon{width:224px;height:112px;background:#FFF4F7;border-radius:12px;display:grid;grid-template-columns:1fr 62px;transform:rotate(4deg);filter:drop-shadow(0 14px 18px rgba(63,15,39,.3));transition:transform .3s;
+  -webkit-mask:radial-gradient(circle at 162px 0,#0000 11px,#000 12px) top/100% 51% no-repeat,radial-gradient(circle at 162px 100%,#0000 11px,#000 12px) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle at 162px 0,#0000 11px,#000 12px) top/100% 51% no-repeat,radial-gradient(circle at 162px 100%,#0000 11px,#000 12px) bottom/100% 51% no-repeat}
+.cupon .iz{display:grid;place-items:center;align-content:center;text-align:center;color:#5A1838;padding:6px}
+.cupon .pct{font-family:"Playfair Display",serif;font-weight:700;font-size:2.3rem;line-height:1}
+.cupon .de{font-size:.66rem;font-weight:700;letter-spacing:.04em}
+.cupon .cod{margin-top:6px;font-size:.66rem;font-weight:700;border:1.5px dashed #B8893A;border-radius:6px;padding:2px 6px}
+.cupon .de2{border-left:2px dashed #B8893A;writing-mode:vertical-rl;transform:rotate(180deg);display:grid;place-items:center;font-weight:700;color:#5A1838;font-size:.8rem;letter-spacing:.12em}
+.prod:hover .cupon{transform:rotate(-2deg) scale(1.05)}
+@media (prefers-reduced-motion:reduce){.prod,.prod *{transition:none!important}}
+/* Gancho del hero */
+.sorp{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(1.5rem,5.5vw,2.1rem);line-height:1.2;margin-top:14px;color:#FFF4F7;min-height:2.5em}
+.quien{display:inline-block;font-family:"Great Vibes",cursive;font-weight:400;font-size:1.5em;color:var(--oro-l);line-height:1;border-bottom:2px solid rgba(228,196,126,.55);padding:0 4px 4px}
+.quien.in{animation:sube .55s ease-out}
+@keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.vis{position:relative;max-width:380px;width:100%;margin:0 auto}
+.phones .phone:nth-child(2) .scr{animation:aparece .5s ease-out}
+@keyframes aparece{from{opacity:.2;transform:scale(.94)}to{opacity:1;transform:none}}
+.stk1{position:absolute;top:-18px;left:-4px;width:106px;height:106px;z-index:4;border-radius:50%;background:var(--oro-l);box-shadow:0 10px 22px rgba(0,0,0,.35);display:grid;place-items:center;pointer-events:none}
+.stk1 svg{position:absolute;inset:0;width:100%;height:100%;animation:gira 16s linear infinite}
+.stk1 text{font:700 10.5px "Outfit",sans-serif;fill:#3F0F27}
+.stk1 b{font-size:1.9rem;color:#B3264F;line-height:1}
+@keyframes gira{to{transform:rotate(360deg)}}
+.stk2{position:absolute;right:-6px;bottom:-4px;z-index:4;background:#FFF4F7;color:#5A1838;font-weight:700;font-size:.95rem;padding:11px 16px;border-radius:14px;text-decoration:none;border:2px dashed var(--oro);box-shadow:0 10px 22px rgba(0,0,0,.35);transform:rotate(-7deg);animation:mueve 3.4s ease-in-out infinite}
+@keyframes mueve{0%,78%,100%{transform:rotate(-7deg)}84%{transform:rotate(-2deg) scale(1.07)}90%{transform:rotate(-11deg) scale(1.07)}95%{transform:rotate(-5deg)}}
+.baja{grid-column:1/-1;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:2px;color:#FBE3EA;text-decoration:none;font-weight:700;font-size:1rem;text-align:center;padding:4px 12px}
+.baja i{font-style:normal;font-size:1.5rem;color:var(--oro-l);animation:rebota 1.6s ease-in-out infinite}
+@keyframes rebota{50%{transform:translateY(7px)}}
+@media (prefers-reduced-motion:reduce){.stk1 svg,.stk2,.baja i,.quien.in,.phones .scr{animation:none!important}}
+/* QR */
+.qr{margin-top:40px;background:var(--card);border:1.5px solid var(--oro);border-radius:28px;padding:26px 22px;display:grid;gap:22px;align-items:center;justify-items:center;text-align:center}
+@media (min-width:760px){.qr{grid-template-columns:auto 1fr;justify-items:start;text-align:left;padding:30px 36px}}
+.qr .marco{background:#fff;border-radius:22px;padding:16px 16px 10px;box-shadow:0 14px 30px rgba(90,24,56,.18);text-align:center}
+.qr .marco .script{font-size:1.5rem;color:#5A1838;display:block;margin-top:6px}
+#qrBox{width:200px;height:200px}
+#qrBox img,#qrBox canvas{width:200px!important;height:200px!important;display:block}
+.qr .script.t{font-size:2rem;color:var(--oro);line-height:1;display:block}
+.qr h2{font-size:clamp(1.6rem,5vw,2.2rem);margin-top:4px}
+.qr p{color:var(--soft);margin:10px 0 0;max-width:44ch}
+.qr .acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;justify-content:center;align-items:center}
+@media (min-width:760px){.qr .acc{justify-content:flex-start}}
+.qr .liga{font-size:.85rem;color:var(--soft);overflow-wrap:anywhere}
+.qrs{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.qr .marco small{display:block;font-weight:700;font-size:.85rem;color:#5A1838;margin-top:2px}
+.qr .marco.wa2{border-top:6px solid #1FA855}
+.qr .marco.wa2 small{color:#14803F}
+#qrBox,#qrWa{width:170px;height:170px}
+#qrBox img,#qrBox canvas,#qrWa img,#qrWa canvas{width:170px!important;height:170px!important}
+.falta{width:170px;height:170px;display:grid;place-items:center;text-align:center;border:2px dashed #1FA855;border-radius:14px;color:#14803F;font-weight:700;font-size:.85rem;padding:12px}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="in">
+  <a class="marca script" href="#inicio">Creaciones Orozco</a>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button></div>
+</div></nav>
+
+<header class="hero" id="inicio"><div class="in">
+  <div class="txt">
+    <div class="sello"><span data-t="s1"></span><span data-t="s2"></span><span data-t="s3"></span></div>
+    <h1 class="nombre script">Creaciones <span>Orozco</span></h1>
+    <svg class="adorno" viewBox="0 0 180 24" aria-hidden="true" fill="none" stroke="#E4C47E" stroke-width="1.4">
+      <path d="M2 12h64M114 12h64"/><path d="M90 3l5 9-5 9-5-9z" fill="#E4C47E"/><circle cx="74" cy="12" r="2.2" fill="#E4C47E"/><circle cx="106" cy="12" r="2.2" fill="#E4C47E"/>
+    </svg>
+    <div class="sorp"><span data-t="sp1"></span> <span class="quien" id="quien"></span></div>
+    <div class="lema" data-t="lema"></div>
+    <p data-t="hp"></p>
+    <div class="ctas">
+      <a class="btn" href="#muestras" data-t="cta1"></a>
+      <a class="btn linea" href="#planes" data-t="cta3"></a>
+    </div>
+  </div>
+  <div class="vis">
+    <div class="phones" aria-hidden="true" id="heroPhones"></div>
+    <div class="stk1" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#circ" textLength="236" data-t="stk1"></textPath></text></svg><b>♥</b></div>
+    <a class="stk2" href="#productos" data-t="stk2"></a>
+  </div>
+  <a class="baja" href="#productos"><span data-t="baja"></span><i aria-hidden="true">↓</i></a>
+</div></header>
+<div class="cinta"><div class="cinta-in" id="cinta"></div></div>
+
+<div class="wrap">
+  <section id="productos">
+    <div class="sec-h"><span class="script" data-t="tr_s"></span><h2 data-t="tr_t"></h2><p data-t="tr_p"></p></div>
+    <div class="tres">
+      <button class="prod p-cal" data-ir="calendarios">
+        <div class="esc" aria-hidden="true"><div class="cal"><div class="mes" data-t="cal_m"></div><div class="ds"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b class="ab">♥</b><b>7</b><b>8</b><b>9</b><b>10</b><b>11</b><b>12</b></div></div></div>
+        <div class="tx"><h3 data-t="pc_t"></h3><p data-t="pc_p"></p><span class="ir" data-t="pc_b"></span></div>
+      </button>
+      <button class="prod p-tar" data-ir="tarjetas">
+        <div class="esc" aria-hidden="true"><div class="sobre"><div class="carta"><span class="script" data-t="ca_s"></span><small data-t="ca_m"></small></div><div class="frente"></div><div class="lacre">♥</div></div></div>
+        <div class="tx"><h3 data-t="pt_t"></h3><p data-t="pt_p"></p><span class="ir" data-t="pt_b"></span></div>
+      </button>
+      <button class="prod p-cup" data-ir="cupones">
+        <div class="esc" aria-hidden="true"><div class="cupon"><div class="iz"><div class="pct">20%</div><div class="de" data-t="cu_d"></div><div class="cod" data-t="cu_c"></div></div><div class="de2" data-t="cu_v"></div></div></div>
+        <div class="tx"><h3 data-t="pu_t"></h3><p data-t="pu_p"></p><span class="ir" data-t="pu_b"></span></div>
+      </button>
+    </div>
+  </section>
+
+  <section id="muestras">
+    <div class="sec-h"><span class="script" data-t="m_s"></span><h2 data-t="m_t"></h2><p data-t="m_p"></p></div>
+    <div class="chips" role="group" aria-label="Filtrar">
+      <button class="chip" data-f="todo" aria-pressed="true" data-t="f_todo"></button>
+      <button class="chip" data-f="tarjetas" aria-pressed="false" data-t="f_tarjetas"></button>
+      <button class="chip" data-f="calendarios" aria-pressed="false" data-t="f_calendarios"></button>
+      <button class="chip" data-f="cupones" aria-pressed="false" data-t="f_cupones"></button>
+      <button class="chip" data-f="negocios" aria-pressed="false" data-t="f_negocios"></button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="planes">
+    <div class="sec-h"><span class="script" data-t="pl_s"></span><h2 data-t="pl_t"></h2><p data-t="pl_p"></p></div>
+    <div class="tabs"><div class="lang" role="group" aria-label="Planes">
+      <button data-g="personas" aria-pressed="true" data-t="g_per"></button><button data-g="negocios" aria-pressed="false" data-t="g_neg"></button>
+    </div></div>
+    <div class="planes" id="planesGrid"></div>
+    <div class="mundo"><h3 data-t="mu_t"></h3><p data-t="mu_p"></p></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="script" data-t="c_s"></span><h2 data-t="c_t"></h2></div>
+    <div class="pasos">
+      <div class="paso"><div class="n">1</div><h3 data-t="p1t"></h3><p data-t="p1"></p></div>
+      <div class="paso"><div class="n">2</div><h3 data-t="p2t"></h3><p data-t="p2"></p></div>
+      <div class="paso"><div class="n">3</div><h3 data-t="p3t"></h3><p data-t="p3"></p></div>
+    </div>
+  </section>
+
+  <section class="qr" id="qr">
+    <div class="qrs">
+      <div class="marco"><div id="qrBox" role="img" aria-label="Código QR de la página de Creaciones Orozco"></div><span class="script">Creaciones Orozco</span><small data-t="qr_l1"></small></div>
+      <div class="marco wa2"><div id="qrWa" role="img" aria-label="Código QR de WhatsApp de Creaciones Orozco"></div><span class="script">WhatsApp</span><small data-t="qr_l2"></small></div>
+    </div>
+    <div>
+      <span class="script t" data-t="qr_s"></span>
+      <h2 data-t="qr_t"></h2>
+      <p data-t="qr_p"></p>
+      <div class="acc"><button class="btn vino" id="qrCopia" data-t="qr_c"></button><span class="liga" id="qrLiga"></span></div>
+    </div>
+  </section>
+
+  <section class="bil"><span class="script" data-t="b_s"></span><h2 data-t="b_t"></h2><p data-t="b_p"></p></section>
+
+  <section class="final">
+    <div class="script" data-t="f_t"></div>
+    <p data-t="f_p"></p>
+    <a class="btn vino wa" target="_blank" rel="noopener" data-t="cta2"></a>
+  </section>
+</div>
+<footer><span class="script">Creaciones Orozco</span><span data-t="foot"></span></footer>
+<a class="flota wa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg><span data-t="hablemos"></span></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const TEL=""; // ← Aquí va tu número de WhatsApp con código de país, por ejemplo "13125550123"
+const P={ // mini pantallas
+  amor:{bg:"linear-gradient(180deg,#7A0F2E,#22040E)",c:"#FFEFF3",s:{es:"Para",en:"For"},t:{es:"Mi amor",en:"My love"},emo:"💝",pill:{es:"Girar la ruleta",en:"Spin the wheel"}},
+  mama:{bg:"linear-gradient(180deg,#5A1838,#3F0F27)",c:"#FFF4F7",s:{es:"Para ti",en:"For you"},t:{es:"Mamá",en:"Mom"},emo:"💐",pill:{es:"3 giros de regalo",en:"3 gift spins"}},
+  cumple:{bg:"linear-gradient(180deg,#3A1A5E,#0E0A18)",c:"#FFF7E6",s:{es:"Feliz cumple",en:"Happy birthday"},t:{es:"Karla",en:"Karla"},emo:"🥂",pill:{es:"Gira tu regalo",en:"Spin your gift"}},
+  papa:{bg:"linear-gradient(180deg,#1F3A5C,#0A1422)",c:"#FFF6E6",s:{es:"Para el mejor",en:"For the best"},t:{es:"Papá",en:"Dad"},emo:"🏆",pill:{es:"Gira y gana",en:"Spin & win"}},
+  cal:{bg:"linear-gradient(180deg,#0F1630,#1A2347)",c:"#F2F5FF",s:{es:"Para Mariana",en:"For Mariana"},t:{es:"24 días",en:"24 days"},doors:["#D7263D","#1B7A5A","#E9A93A","#3C5AA6"]},
+  ruleta:{bg:"linear-gradient(180deg,#7A0F2E,#22040E)",c:"#FFF4F7",s:{es:"Hazla tú",en:"DIY"},t:{es:"Tu ruleta",en:"Your wheel"},emo:"🎡",pill:{es:"Escribe tus premios",en:"Write your prizes"}},
+  yo:{bg:"linear-gradient(180deg,#FFF4F7,#F6D6DF)",c:"#5A1838",s:{es:"Hazlo tú",en:"DIY"},t:{es:"Tu calendario",en:"Your calendar"},emo:"✍️",pill:{es:"Llenar con ideas ✨",en:"Fill with ideas ✨"}},
+  taco:{bg:"linear-gradient(180deg,#0F4A44,#06201E)",c:"#F2FFFB",s:{es:"Los Primos",en:"Los Primos"},t:{es:"Gira y gana",en:"Spin & win"},emo:"🌮",pill:{es:"¡Girar ahora!",en:"Spin now!"}},
+  flor:{bg:"linear-gradient(180deg,#FFE3EC,#FFF6F8)",c:"#5A1530",s:{es:"Florería Pétalos",en:"Pétalos Florist"},t:{es:"San Valentín",en:"Valentine’s"},emo:"💐",pill:{es:"Girar la ruleta",en:"Spin the wheel"}},
+  salon:{bg:"linear-gradient(180deg,#5B1F3C,#8A4B68)",c:"#FFF7EE",s:{es:"Bella Rosa",en:"Bella Rosa"},t:{es:"Promos",en:"Deals"},doors:["#E58BA5","#C69A5A","#B33A62","#FFF7EE"]},
+  pan:{bg:"linear-gradient(180deg,#F4A6B8,#FFD66B)",c:"#4A2C21",s:{es:"Dulce Hogar",en:"Dulce Hogar"},t:{es:"Gira y gana",en:"Spin & win"},emo:"🥐",pill:{es:"⭐ 3/8 sellos",en:"⭐ 3/8 stamps"}}
+};
+function pantalla(k,L){
+  const p=P[k];let h=`<small>${p.s[L]}</small><div class="t">${p.t[L]}</div>`;
+  if(p.emo)h+=`<div class="emo">${p.emo}</div>`;
+  if(p.doors)h+=`<div class="puertas">${Array.from({length:12},(_,i)=>`<i style="background:${p.doors[i%4]}"></i>`).join("")}</div>`;
+  if(p.pill)h+=`<div class="pill">${p.pill[L]}</div>`;
+  return `<div class="phone"><div class="scr" style="background:${p.bg};color:${p.c}">${h}</div></div>`;
+}
+const ITEMS=[
+  {k:"ruleta",cat:"tarjetas",url:"crea-tu-ruleta.html",nuevo:true,
+   es:["Crea tu propia ruleta","Elige la ocasión y los colores, escribe tus premios, pruébala y recíbela al instante.","$9.99"],
+   en:["Create your own wheel","Pick the occasion and colors, write your prizes, try it and get it instantly.","$9.99"]},
+  {k:"amor",cat:"tarjetas",cup:true,url:"san-valentin.html",nuevo:true,
+   es:["San Valentín","Tarjeta que se abre con un mensaje de amor y una ruleta de vales románticos.","Desde $15"],
+   en:["Valentine’s Day","A card that opens with a love note and a wheel of romantic coupons.","From $15"]},
+  {k:"mama",cat:"tarjetas",url:"para-mama.html",nuevo:true,
+   es:["Para mamá","Un detalle elegante para el 10 de mayo o su cumpleaños, con 3 giros de regalos.","Desde $15"],
+   en:["For Mom","An elegant gift for Mother’s Day or her birthday, with 3 gift spins.","From $15"]},
+  {k:"cumple",cat:"tarjetas",url:"cumpleanos-karla.html",
+   es:["Cumpleaños","Glamour, confeti y una ruleta de regalos que cumplen sus amigas o su familia.","Desde $15"],
+   en:["Birthday","Glamour, confetti and a gift wheel her friends or family make come true.","From $15"]},
+  {k:"papa",cat:"tarjetas",url:"dia-del-padre.html",
+   es:["Día del Padre","Para el mejor papá: carne asada, partido, siesta… ¡lo que le toque en la ruleta!","Desde $15"],
+   en:["Father’s Day","For the best dad: cookout, the game, a nap… whatever the wheel picks!","From $15"]},
+  {k:"cal",cat:"calendarios",url:"calendario-mariana.html",
+   es:["Calendario de sorpresas","24 puertitas con mensajes, recuerdos y vales. Cada una se abre solo en su día.","Desde $25"],
+   en:["Surprise calendar","24 little doors with messages, memories and coupons. Each one opens only on its day.","From $25"]},
+  {k:"yo",cat:"calendarios",url:"crea-tu-calendario.html",
+   es:["Créalo tú mismo","Arma tu calendario en 5 minutos con nuestras ideas y recíbelo al instante.","$12.99"],
+   en:["Make it yourself","Build your calendar in 5 minutes with our ideas and get it instantly.","$12.99"]},
+  {k:"taco",cat:"negocios",cup:true,url:"taqueria-los-primos.html",nuevo:true,
+   es:["Ruleta para restaurante","Los clientes giran, ganan un taco o un descuento y regresan a cobrarlo.","Desde $100"],
+   en:["Restaurant prize wheel","Customers spin, win a taco or a discount and come back to claim it.","From $100"]},
+  {k:"flor",cat:"negocios",cup:true,url:"floreria-petalos.html",nuevo:true,
+   es:["Promoción de temporada","Ruleta de San Valentín para una florería: más pedidos en su semana más fuerte.","Desde $100"],
+   en:["Seasonal promotion","A Valentine’s wheel for a florist: more orders in their busiest week.","From $100"]},
+  {k:"salon",cat:"negocios",cup:true,url:"bella-rosa.html",
+   es:["Calendario de promociones","Una oferta nueva cada día con código y cita por WhatsApp. Para cualquier temporada.","Desde $150"],
+   en:["Promo calendar","A new deal every day with a code and WhatsApp booking. For any season.","From $150"]},
+  {k:"pan",cat:"negocios",cup:true,url:"panaderia-dulce-hogar.html",
+   es:["Ruleta y tarjeta de lealtad","Gira y gana, más tarjeta de sellos digital. En español e inglés.","Desde $100"],
+   en:["Prize wheel & loyalty","Spin to win, plus a digital stamp card. In Spanish and English.","From $100"]}
+];
+const NOTAS={
+  es:["💝 Sorprende sin gastar de más","🎡 Que giren, que ganen y que regresen","🌎 Lo mandas a cualquier país con un solo enlace","⚡ Desde $5 y listo en 24 horas","🏪 Tu negocio, en boca de todos","📱 Sin imprimir, sin envíos, sin esperar","✨ Un detalle que se recuerda más que un regalo"],
+  en:["💝 Surprise them without overspending","🎡 They spin, they win, they come back","🌎 Send it to any country with one link","⚡ From $5, ready in 24 hours","🏪 Get your business talked about","📱 No printing, no shipping, no waiting","✨ A gesture remembered longer than a gift"]
+};
+const PLANES={
+  personas:[
+    {emo:"🌱",m:"$5",es:["Detallito","Para que nadie se quede sin su sorpresa.","Elegir plan básico",["Diseño listo de nuestra colección","Cambiamos nombre y mensaje","Ruleta de 6 premios o calendario de 7 días","Español o inglés","Entrega en 24 horas"]],
+      en:["Little Gesture","So no one goes without their surprise.","Choose basic plan",["Ready-made design from our collection","We change the name and message","6-prize wheel or 7-day calendar","Spanish or English","Delivered in 24 hours"]]},
+    {emo:"💝",m:"$15",top:1,es:["Especial","El favorito: bonito, personal y a buen precio.","Quiero el Especial",["Todo lo del Detallito","Eliges colores y ocasión","1 foto y tus propios premios","Ruleta de 8 premios o calendario de 12 días","1 ronda de cambios"]],
+      en:["Special","The favorite: beautiful, personal and affordable.","I want Special",["Everything in Little Gesture","You pick colors and occasion","1 photo and your own prizes","8-prize wheel or 12-day calendar","1 round of changes"]]},
+    {emo:"👑",m:"$30",es:["Premium","Para quien merece algo inolvidable.","Quiero el Premium",["Todo lo del Especial","Calendario de 24 días o ruleta + tarjeta","Hasta 10 fotos y mensajes por día","Bilingüe español e inglés","2 rondas de cambios"]],
+      en:["Premium","For someone who deserves something unforgettable.","I want Premium",["Everything in Special","24-day calendar or wheel + card","Up to 10 photos and daily messages","Bilingual Spanish & English","2 rounds of changes"]]},
+    {emo:"🎨",m:"$50+",es:["A tu medida","Diseño 100 % único, hecho desde cero para ti.","Cotizar mi diseño",["Diseño exclusivo, no de plantilla","Tu idea, tu estilo, tus detalles","Fotos y textos sin límite","Cualquier idioma","Cambios hasta que te encante"]],
+      en:["Made for You","100% unique design, built from scratch for you.","Quote my design",["Exclusive design, not a template","Your idea, your style, your details","Unlimited photos and text","Any language","Changes until you love it"]]}
+  ],
+  negocios:[
+    {emo:"🚀",m:"$39",es:["Arranque","Para el negocio que apenas empieza.","Empezar con Arranque",["Ruleta de premios lista para usar","Tu logo y tus colores","6 premios o descuentos","Código QR para el mostrador","Entrega en 48 horas"]],
+      en:["Starter","For the business just getting started.","Start with Starter",["Ready-to-use prize wheel","Your logo and colors","6 prizes or discounts","QR code for your counter","Delivered in 48 hours"]]},
+    {emo:"📈",m:"$100",top:1,es:["Crece","Más clientes que regresan, sin complicarte.","Quiero crecer",["Todo lo de Arranque","Ruleta + tarjeta de lealtad digital","Bilingüe español e inglés","Botón directo a tu WhatsApp","Póster con QR para imprimir"]],
+      en:["Grow","More returning customers, no hassle.","I want to grow",["Everything in Starter","Wheel + digital loyalty card","Bilingual Spanish & English","Direct button to your WhatsApp","Printable QR poster"]]},
+    {emo:"🔥",m:"$150",es:["Temporada","Para vender más en tus fechas fuertes.","Armar mi temporada",["Calendario de promociones diarias","Códigos de descuento por día","Citas o pedidos por WhatsApp","Textos llamativos incluidos","2 rondas de cambios"]],
+      en:["Season","To sell more on your busiest dates.","Build my season",["Daily promo calendar","Discount codes for each day","Bookings or orders via WhatsApp","Catchy copy included","2 rounds of changes"]]},
+    {emo:"💎",m:"$250+",es:["Marca a la medida","Una experiencia única con tu sello.","Cotizar mi proyecto",["Diseño exclusivo para tu marca","Varias campañas al año","Actualizaciones mensuales","Cualquier idioma","Atención prioritaria"]],
+      en:["Custom Brand","A one-of-a-kind experience with your stamp.","Quote my project",["Exclusive design for your brand","Several campaigns a year","Monthly updates","Any language","Priority service"]]}
+  ]
+};
+let G="personas";
+const T={
+  es:{lema:"Calendarios, tarjetas y cupones digitales que sorprenden. Desde $5.",
+    hp:"Calendarios de sorpresas, tarjetas con ruleta y cupones de descuento digitales que hacen sonreír a quien quieres y regresar a tus clientes. Los mandas por WhatsApp a cualquier parte del mundo.",
+    s1:"📅 Calendarios digitales",s2:"💌 Tarjetas digitales",s3:"🎟️ Cupones de descuento",
+    tr_s:"lo que hacemos",tr_t:"Calendarios, tarjetas y cupones digitales",tr_p:"Todo llega por enlace al celular: se abre, se gira y se comparte. Toca uno para ver ejemplos.",
+    cal_m:"DICIEMBRE",pc_t:"Calendarios digitales",pc_p:"Una puertita nueva cada día con mensajes, fotos y sorpresas.",pc_b:"Ver calendarios →",
+    ca_s:"Para ti",ca_m:"Ábreme 💌",pt_t:"Tarjetas digitales",pt_p:"Se abren como un sobre, con tu mensaje, fotos y una ruleta de regalos.",pt_b:"Ver tarjetas →",
+    cu_d:"DE DESCUENTO",cu_c:"Código: OROZCO20",cu_v:"CUPÓN",pu_t:"Cupones de descuento",pu_p:"Vales para regalar o cupones con código para atraer clientes a tu negocio.",pu_b:"Ver cupones →",f_cupones:"🎟️ Cupones",
+    cta1:"Ver creaciones",cta2:"💬 Pedir la mía por WhatsApp",cta3:"Ver precios",
+    pl_s:"para todos",pl_t:"Planes y precios",pl_p:"Empieza con algo sencillo y sube cuando quieras. Entre más especial, más personalizado.",
+    g_per:"💝 Personas",g_neg:"🏪 Negocios",desde:"USD",popular:"⭐ Más pedido",
+    mu_t:"🌎 ¿Vives en otro país?",mu_p:"Escríbeme y te doy el precio en tu moneda. Tu sorpresa llega al instante por enlace, sin envíos ni aduanas.",
+    m_s:"nuestras",m_t:"Creaciones",m_p:"Toca cualquiera para probarla. Todo se personaliza con tus nombres, fotos y colores.",
+    f_todo:"Todo",f_tarjetas:"💝 Tarjetas con ruleta",f_calendarios:"🎄 Calendarios",f_negocios:"🏪 Negocios",ver:"Ver muestra →",nuevo:"Nuevo",
+    c_s:"así de fácil",c_t:"Cómo funciona",p1t:"Elige tu diseño",p1:"Mira las creaciones y escríbeme cuál te gusta.",
+    p2t:"Cuéntame tu historia",p2:"Respondes unas preguntas sencillas por WhatsApp y apartas con el 50 %.",
+    p3t:"Recibe tu enlace",p3:"En 24 a 48 horas te mando el borrador, lo revisas y listo para compartir.",
+    b_s:"bilingüe",b_t:"En español, en inglés o en los dos",b_p:"Para familias donde los abuelos hablan español y los nietos inglés, y para negocios que quieren llegar a toda su comunidad.",
+    sp1:"Sorprende a",quien:["tu mamá","tu persona amada","tu mejor amiga","tu papá","tus clientes"],stk1:"✦ SORPRENDE ✦ ENAMORA ✦ REGALA ",stk2:"¡Toca y descubre! →",baja:"Desliza y descubre todo lo que puedo crear para ti",
+    qr_s:"desde tu celular",qr_t:"Escanea con tu teléfono",qr_p:"Apunta la cámara de tu celular a un código: uno abre esta página y el otro abre un chat de WhatsApp conmigo, con el mensaje ya escrito. También puedes ponerlos en volantes o en el mostrador de tu negocio.",qr_l1:"Ver la página",qr_l2:"Escríbeme directo",qr_f:"Falta el número de WhatsApp",qr_c:"📋 Copiar enlace",qr_ok:"✓ Enlace copiado",
+    f_t:"¿Lista para sorprender?",f_p:"Escríbeme y te ayudo a elegir la mejor opción para tu regalo o tu negocio.",
+    foot:"Tarjetas y calendarios personalizados · Illinois",hablemos:"Hablemos",wa:"¡Hola! Vi las creaciones de Creaciones Orozco y me interesa una 😊"},
+  en:{lema:"Digital calendars, cards and coupons that surprise. From $5.",
+    hp:"Surprise calendars, prize-wheel cards and digital discount coupons that make your loved ones smile and bring your customers back. Send them by WhatsApp anywhere in the world.",
+    s1:"📅 Digital calendars",s2:"💌 Digital cards",s3:"🎟️ Discount coupons",
+    tr_s:"what we make",tr_t:"Digital calendars, cards and coupons",tr_p:"Everything arrives as a link on their phone: open it, spin it, share it. Tap one to see examples.",
+    cal_m:"DECEMBER",pc_t:"Digital calendars",pc_p:"A new little door every day with messages, photos and surprises.",pc_b:"See calendars →",
+    ca_s:"For you",ca_m:"Open me 💌",pt_t:"Digital cards",pt_p:"They open like an envelope, with your message, photos and a gift wheel.",pt_b:"See cards →",
+    cu_d:"OFF",cu_c:"Code: OROZCO20",cu_v:"COUPON",pu_t:"Discount coupons",pu_p:"Gift vouchers, or coded coupons that bring customers to your business.",pu_b:"See coupons →",f_cupones:"🎟️ Coupons",
+    cta1:"See our work",cta2:"💬 Order mine on WhatsApp",cta3:"See prices",
+    pl_s:"for everyone",pl_t:"Plans & prices",pl_p:"Start simple and upgrade anytime. The more special, the more personalized.",
+    g_per:"💝 Personal",g_neg:"🏪 Business",desde:"USD",popular:"⭐ Most popular",
+    mu_t:"🌎 Live in another country?",mu_p:"Message me and I’ll quote you in your currency. Your surprise arrives instantly by link, no shipping or customs.",
+    m_s:"our",m_t:"Creations",m_p:"Tap any of them to try it. Everything is customized with your names, photos and colors.",
+    f_todo:"All",f_tarjetas:"💝 Wheel cards",f_calendarios:"🎄 Calendars",f_negocios:"🏪 Business",ver:"See sample →",nuevo:"New",
+    c_s:"that easy",c_t:"How it works",p1t:"Pick your design",p1:"Browse the creations and tell me which one you like.",
+    p2t:"Tell me your story",p2:"Answer a few simple questions on WhatsApp and book with a 50% deposit.",
+    p3t:"Get your link",p3:"In 24 to 48 hours I send you a draft, you review it and it’s ready to share.",
+    b_s:"bilingual",b_t:"In Spanish, in English, or both",b_p:"For families where grandparents speak Spanish and grandkids speak English, and for businesses that want to reach their whole community.",
+    sp1:"Surprise",quien:["your mom","the love of your life","your best friend","your dad","your customers"],stk1:"✦ SURPRISE ✦ DELIGHT ✦ GIFT ",stk2:"Tap to discover! →",baja:"Scroll and discover everything I can create for you",
+    qr_s:"on your phone",qr_t:"Scan with your phone",qr_p:"Point your phone camera at a code: one opens this page and the other opens a WhatsApp chat with me, message already written. You can also put them on flyers or on your business counter.",qr_l1:"See the page",qr_l2:"Message me directly",qr_f:"WhatsApp number missing",qr_c:"📋 Copy link",qr_ok:"✓ Link copied",
+    f_t:"Ready to surprise someone?",f_p:"Message me and I’ll help you choose the best option for your gift or your business.",
+    foot:"Custom cards & calendars · Illinois",hablemos:"Let’s talk",wa:"Hi! I saw the Creaciones Orozco designs and I’m interested 😊"}
+};
+let L="es",F="todo";
+function pintar(){
+  heroPinta();
+  const n=NOTAS[L].map(x=>`<span>${x}</span>`).join("");
+  document.getElementById("cinta").innerHTML=n+`<span class="dup" aria-hidden="true" style="display:contents">${n}</span>`;
+  document.getElementById("planesGrid").innerHTML=PLANES[G].map(p=>{
+    const [nom,gan,boton,lista]=p[L];
+    const msg=(L==="es"?`¡Hola! Me interesa el plan ${nom} (${p.m}) de Creaciones Orozco 😊`:`Hi! I’m interested in the ${nom} plan (${p.m}) from Creaciones Orozco 😊`);
+    return `<article class="plan${p.top?" top":""}">${p.top?`<span class="tag">${T[L].popular}</span>`:""}
+      <div class="emo" aria-hidden="true">${p.emo}</div><h3>${nom}</h3><p class="gancho">${gan}</p>
+      <div class="monto">${p.m} <small>${T[L].desde}</small></div>
+      <ul>${lista.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <a class="btn${p.top?"":" vino"}" target="_blank" rel="noopener" href="https://wa.me/${TEL}?text=${encodeURIComponent(msg)}">${boton}</a></article>`;
+  }).join("");
+  const grid=document.getElementById("grid");grid.innerHTML="";
+  ITEMS.forEach(it=>{
+    const [t,d,p]=it[L];
+    const a=document.createElement("article");a.className="card";a.dataset.cat=it.cat;a.dataset.cup=it.cup?"1":"";a.hidden=!vis(a);
+    a.innerHTML=`<div class="vitrina" aria-hidden="true">${it.nuevo?`<span class="nuevo">${T[L].nuevo}</span>`:""}
+      <span class="brillo" style="top:22%;right:18%">✦</span><span class="brillo" style="bottom:20%;left:16%">✧</span>${pantalla(it.k,L)}</div>
+      <div class="cuerpo"><h3>${t}</h3><p>${d}</p>
+      <div class="pie"><span class="precio">${p}</span><a class="ver" href="${it.url}" target="_blank" rel="noopener">${T[L].ver}</a></div></div>`;
+    grid.appendChild(a);
+  });
+}
+function idioma(l){
+  L=l;document.documentElement.lang=l;
+  document.querySelectorAll(".lang button[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=T[l][el.dataset.t];});
+  const wa=`https://wa.me/${TEL}?text=${encodeURIComponent(T[l].wa)}`;
+  document.querySelectorAll("a.wa").forEach(a=>a.href=wa);
+  document.title=l==="es"?"Creaciones Orozco · Calendarios y ruletas de sorpresas":"Creaciones Orozco · Surprise calendars & prize wheels";
+  pintar();
+}
+document.querySelectorAll(".lang button[data-l]").forEach(b=>b.onclick=()=>idioma(b.dataset.l));
+document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{
+  G=b.dataset.g;document.querySelectorAll("[data-g]").forEach(x=>x.setAttribute("aria-pressed",x===b));pintar();
+});
+function vis(k){return F==="todo"||F===k.dataset.cat||(F==="cupones"&&k.dataset.cup==="1")}
+function filtrar(f){
+  F=f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));
+  document.querySelectorAll(".card").forEach(k=>k.hidden=!vis(k));
+}
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>filtrar(c.dataset.f));
+document.querySelectorAll(".prod").forEach(b=>b.onclick=()=>{filtrar(b.dataset.ir);document.getElementById("muestras").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});});
+const HK=["mama","amor","cumple","papa","taco"];let HI=0;
+function heroPinta(){
+  const n=HK.length;
+  document.getElementById("heroPhones").innerHTML=[HK[(HI+n-1)%n],HK[HI],HK[(HI+1)%n]].map(k=>pantalla(k,L)).join("");
+  const q=document.getElementById("quien");q.textContent=T[L].quien[HI];
+  q.classList.remove("in");void q.offsetWidth;q.classList.add("in");
+}
+const heroTimer=setInterval(()=>{HI=(HI+1)%HK.length;heroPinta();},3000);
+const LIGA=new URL("./",location.href).href;
+document.getElementById("qrLiga").textContent=LIGA.replace("https://","");
+try{if(typeof QRCode!=="undefined")new QRCode(document.getElementById("qrBox"),{text:LIGA,width:400,height:400,colorDark:"#3F0F27",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}catch(e){}
+const qrWa=document.getElementById("qrWa");
+if(TEL){
+  try{if(typeof QRCode!=="undefined")new QRCode(qrWa,{text:`https://wa.me/${TEL}?text=${encodeURIComponent(T.es.wa)}`,width:400,height:400,colorDark:"#0B4D26",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}catch(e){}
+}else{qrWa.innerHTML=`<div class="falta" data-t="qr_f">${T.es.qr_f}</div>`;}
+document.getElementById("qrCopia").onclick=async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText(LIGA);b.textContent=T[L].qr_ok;setTimeout(()=>b.textContent=T[L].qr_c,2000);}catch(_){}
+};
+idioma("es");
+</script>
+</body>
+</html>
