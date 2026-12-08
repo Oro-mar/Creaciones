@@ -228,6 +228,17 @@ footer .script{font-size:1.6rem;color:var(--ink);display:block}
 .baja i{font-style:normal;font-size:1.5rem;color:var(--oro-l);animation:rebota 1.6s ease-in-out infinite}
 @keyframes rebota{50%{transform:translateY(7px)}}
 @media (prefers-reduced-motion:reduce){.stk1 svg,.stk2,.baja i,.quien.in,.phones .scr{animation:none!important}}
+/* Aviso navideño */
+.navi{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 16px;text-align:center;text-decoration:none;color:#F2FFF8;background:linear-gradient(90deg,#14402F,#1F5C46 50%,#14402F);padding:16px 18px;border-bottom:3px solid var(--oro-l)}
+.navi-ic{font-size:2.2rem;line-height:1;animation:navLate 2.4s ease-in-out infinite}
+@keyframes navLate{50%{transform:scale(1.12) rotate(-6deg)}}
+.navi-tx{display:grid;gap:2px;max-width:46ch}
+@media (min-width:700px){.navi-tx{text-align:left}}
+.navi-tx b{font-family:"Playfair Display",serif;font-size:1.2rem}
+.navi-tx span{font-size:.95rem;color:#CDEBDD}
+.navi-btn{background:var(--oro-l);color:#3F0F27;font-weight:700;border-radius:999px;padding:11px 20px;white-space:nowrap;transition:transform .2s}
+.navi:hover .navi-btn{transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){.navi-ic{animation:none}.navi-btn{transition:none}}
 /* QR */
 .qr{margin-top:40px;background:var(--card);border:1.5px solid var(--oro);border-radius:28px;padding:26px 22px;display:grid;gap:22px;align-items:center;justify-items:center;text-align:center}
 @media (min-width:760px){.qr{grid-template-columns:auto 1fr;justify-items:start;text-align:left;padding:30px 36px}}
@@ -279,6 +290,11 @@ footer .script{font-size:1.6rem;color:var(--ink);display:block}
   <a class="baja" href="#productos"><span data-t="baja"></span><i aria-hidden="true">↓</i></a>
 </div></header>
 <div class="cinta"><div class="cinta-in" id="cinta"></div></div>
+<a class="navi" href="navidad.html">
+  <span class="navi-ic" aria-hidden="true">🎄</span>
+  <span class="navi-tx"><b data-t="nv_t"></b><span data-t="nv_p"></span></span>
+  <span class="navi-btn" data-t="nv_b"></span>
+</a>
 
 <div class="wrap">
   <section id="productos">
@@ -457,6 +473,7 @@ const T={
     p3t:"Recibe tu enlace",p3:"En 24 a 48 horas te mando el borrador, lo revisas y listo para compartir.",
     b_s:"bilingüe",b_t:"En español, en inglés o en los dos",b_p:"Para familias donde los abuelos hablan español y los nietos inglés, y para negocios que quieren llegar a toda su comunidad.",
     sp1:"Sorprende a",quien:["tu mamá","tu persona amada","tu mejor amiga","tu papá","tus clientes"],stk1:"✦ SORPRENDE ✦ ENAMORA ✦ REGALA ",stk2:"¡Toca y descubre! →",baja:"Desliza y descubre todo lo que puedo crear para ti",
+    nv_t:"¡Ya llegó la Navidad! 🎁",nv_p:"Abre mi tarjeta navideña: trae un regalo para ti y puedes compartirla con tu familia.",nv_b:"Abrir tarjeta →",
     qr_s:"desde tu celular",qr_t:"Escanea con tu teléfono",qr_p:"Apunta la cámara de tu celular a un código: uno abre esta página y el otro abre un chat de WhatsApp conmigo, con el mensaje ya escrito. También puedes ponerlos en volantes o en el mostrador de tu negocio.",qr_l1:"Ver la página",qr_l2:"Escríbeme directo",qr_f:"Falta el número de WhatsApp",qr_c:"📋 Copiar enlace",qr_ok:"✓ Enlace copiado",
     f_t:"¿Lista para sorprender?",f_p:"Escríbeme y te ayudo a elegir la mejor opción para tu regalo o tu negocio.",
     foot:"Tarjetas y calendarios personalizados · Illinois",hablemos:"Hablemos",wa:"¡Hola! Vi las creaciones de Creaciones Orozco y me interesa una 😊"},
@@ -478,6 +495,7 @@ const T={
     p3t:"Get your link",p3:"In 24 to 48 hours I send you a draft, you review it and it’s ready to share.",
     b_s:"bilingual",b_t:"In Spanish, in English, or both",b_p:"For families where grandparents speak Spanish and grandkids speak English, and for businesses that want to reach their whole community.",
     sp1:"Surprise",quien:["your mom","the love of your life","your best friend","your dad","your customers"],stk1:"✦ SURPRISE ✦ DELIGHT ✦ GIFT ",stk2:"Tap to discover! →",baja:"Scroll and discover everything I can create for you",
+    nv_t:"Christmas is here! 🎁",nv_p:"Open my Christmas card: there’s a gift inside and you can share it with your family.",nv_b:"Open card →",
     qr_s:"on your phone",qr_t:"Scan with your phone",qr_p:"Point your phone camera at a code: one opens this page and the other opens a WhatsApp chat with me, message already written. You can also put them on flyers or on your business counter.",qr_l1:"See the page",qr_l2:"Message me directly",qr_f:"WhatsApp number missing",qr_c:"📋 Copy link",qr_ok:"✓ Link copied",
     f_t:"Ready to surprise someone?",f_p:"Message me and I’ll help you choose the best option for your gift or your business.",
     foot:"Custom cards & calendars · Illinois",hablemos:"Let’s talk",wa:"Hi! I saw the Creaciones Orozco designs and I’m interested 😊"}
