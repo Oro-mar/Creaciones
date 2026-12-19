@@ -141,7 +141,7 @@ main{max-width:520px;margin:0 auto;padding:0 16px 80px}
   </section>
 
   <div class="demo"><span data-t="demo"></span><br><button id="reset" data-t="reset"></button></div>
-  <p class="firma">Hecho por Creaciones Orozco ✨</p>
+  <p class="firma">Hecho por Creaciones Orozco™ ✨</p>
 </main>
 
 <script>
@@ -240,7 +240,7 @@ function chispas(n=16){if(matchMedia("(prefers-reduced-motion: reduce)").matches
 
 idioma("es");
 </script>
-<!-- Firma Creaciones Orozco -->
+<!-- Firma Creaciones Orozco™ -->
 <style>
 .co-firma{all:initial;display:block;box-sizing:border-box;width:100%;margin:32px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom,0px));background:#3F0F27;color:#FFF4F7;font:15px/1.5 "Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;position:relative;z-index:5;clear:both}
 .co-firma *{box-sizing:border-box}
@@ -260,12 +260,12 @@ idioma("es");
   const CO_WEB="index.html";
   const coF=document.getElementById("coFirma");
   const coTx={
-    es:{h:"Diseño digital por",p:"¿Quieres una ruleta, calendario o cupones así para tu negocio?",v:"Ver más diseños →",w:"💬 Pedir por WhatsApp",m:"¡Hola! Vi una creación de Creaciones Orozco y quiero una 😊"},
-    en:{h:"Digital design by",p:"Want a prize wheel, calendar or coupons like this for your business?",v:"See more designs →",w:"💬 Order on WhatsApp",m:"Hi! I saw a Creaciones Orozco design and I want one 😊"}
+    es:{h:"Diseño digital por",p:"¿Quieres una ruleta, calendario o cupones así para tu negocio?",v:"Ver más diseños →",w:"💬 Pedir por WhatsApp",m:"¡Hola! Vi una creación de Creaciones Orozco™ y quiero una 😊"},
+    en:{h:"Digital design by",p:"Want a prize wheel, calendar or coupons like this for your business?",v:"See more designs →",w:"💬 Order on WhatsApp",m:"Hi! I saw a Creaciones Orozco™ design and I want one 😊"}
   };
   const coPinta=()=>{
     const t=coTx[(document.documentElement.lang||"es").slice(0,2)==="en"?"en":"es"];
-    coF.innerHTML=`<span class="co-h">${t.h}</span><span class="co-m">Creaciones Orozco</span><p class="co-p">${t.p}</p><div class="co-b"><a class="co-v" href="${CO_WEB}" target="_blank" rel="noopener">${t.v}</a>${CO_TEL?`<a class="co-w" href="https://wa.me/${CO_TEL}?text=${encodeURIComponent(t.m)}" target="_blank" rel="noopener">${t.w}</a>`:""}</div>`;
+    coF.innerHTML=`<span class="co-h">${t.h}</span><span class="co-m">Creaciones Orozco™</span><p class="co-p">${t.p}</p><div class="co-b"><a class="co-v" href="${CO_WEB}" target="_blank" rel="noopener">${t.v}</a>${CO_TEL?`<a class="co-w" href="https://wa.me/${CO_TEL}?text=${encodeURIComponent(t.m)}" target="_blank" rel="noopener">${t.w}</a>`:""}</div>`;
   };
   coPinta();
   const coObs=new MutationObserver(coPinta);

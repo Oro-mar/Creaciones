@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Creaciones Orozco · Crea tu calendario de sorpresas</title>
-<meta name="claude:search" content="Creador de calendarios de sorpresas de 24 días de Creaciones Orozco. Escribes el nombre, eliges tono y foto, llenas los 24 mensajes o vales con ideas sugeridas y ves una vista previa antes de pagar y recibir el enlace.">
+<title>Creaciones Orozco™ · Crea tu calendario de sorpresas</title>
+<meta name="claude:search" content="Creador de calendarios de sorpresas de 24 días de Creaciones Orozco™. Escribes el nombre, eliges tono y foto, llenas los 24 mensajes o vales con ideas sugeridas y ves una vista previa antes de pagar y recibir el enlace.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
@@ -106,7 +106,7 @@ dialog::backdrop{background:rgba(10,10,30,.6)}
 </head>
 <body>
 <header class="top">
-  <div class="marca">Creaciones Orozco</div>
+  <div class="marca">Creaciones Orozco™</div>
   <div class="pasos" aria-label="Progreso"><i id="p1" class="on"></i><i id="p2"></i><i id="p3"></i></div>
 </header>
 
@@ -151,7 +151,7 @@ dialog::backdrop{background:rgba(10,10,30,.6)}
         <div class="para" id="pv-para"></div>
         <h3>24 días de <em>sorpresas</em></h3>
         <div class="g" id="pv-grid"></div>
-        <div class="firma">Hecho con 💛 por Creaciones Orozco · <a href="index.html" target="_blank" rel="noopener" style="color:inherit;position:relative;z-index:5">Ver más diseños</a></div>
+        <div class="firma">Hecho con 💛 por Creaciones Orozco™ · <a href="index.html" target="_blank" rel="noopener" style="color:inherit;position:relative;z-index:5">Ver más diseños</a></div>
       </div>
     </div>
     <div class="demo">Esto es una muestra: en la versión real, aquí se conecta el pago (Mercado Pago, tarjeta o PayPal) y el cliente recibe su enlace en ese momento.</div>
@@ -307,7 +307,7 @@ $("verPrev").onclick=verPrevia;
 ["para","de"].forEach(id=>$(id).addEventListener("input",guardar));
 cargar();pintarDias();
 </script>
-<!-- Firma Creaciones Orozco -->
+<!-- Firma Creaciones Orozco™ -->
 <style>
 .co-firma{all:initial;display:block;box-sizing:border-box;width:100%;margin:32px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom,0px));background:#3F0F27;color:#FFF4F7;font:15px/1.5 "Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;position:relative;z-index:5;clear:both}
 .co-firma *{box-sizing:border-box}
@@ -328,12 +328,12 @@ cargar();pintarDias();
   const CO_WEB="index.html";
   const coF=document.getElementById("coFirma");
   const coTx={
-    es:{h:"Hecho con cariño por",p:"Calendarios, tarjetas y cupones digitales para regalar o para tu negocio. ¿Quieres uno así?",v:"Ver más diseños →",w:"💬 Pedir por WhatsApp",m:"¡Hola! Vi una creación de Creaciones Orozco y quiero una 😊"},
-    en:{h:"Made with love by",p:"Digital calendars, cards and coupons for gifts or your business. Want one like this?",v:"See more designs →",w:"💬 Order on WhatsApp",m:"Hi! I saw a Creaciones Orozco design and I want one 😊"}
+    es:{h:"Hecho con cariño por",p:"Calendarios, tarjetas y cupones digitales para regalar o para tu negocio. ¿Quieres uno así?",v:"Ver más diseños →",w:"💬 Pedir por WhatsApp",m:"¡Hola! Vi una creación de Creaciones Orozco™ y quiero una 😊"},
+    en:{h:"Made with love by",p:"Digital calendars, cards and coupons for gifts or your business. Want one like this?",v:"See more designs →",w:"💬 Order on WhatsApp",m:"Hi! I saw a Creaciones Orozco™ design and I want one 😊"}
   };
   const coPinta=()=>{
     const t=coTx[(document.documentElement.lang||"es").slice(0,2)==="en"?"en":"es"];
-    coF.innerHTML=`<span class="co-h">${t.h}</span><span class="co-m">Creaciones Orozco</span><p class="co-p">${t.p}</p><div class="co-b"><a class="co-v" href="${CO_WEB}" target="_blank" rel="noopener">${t.v}</a>${CO_TEL?`<a class="co-w" href="https://wa.me/${CO_TEL}?text=${encodeURIComponent(t.m)}" target="_blank" rel="noopener">${t.w}</a>`:""}</div>`;
+    coF.innerHTML=`<span class="co-h">${t.h}</span><span class="co-m">Creaciones Orozco™</span><p class="co-p">${t.p}</p><div class="co-b"><a class="co-v" href="${CO_WEB}" target="_blank" rel="noopener">${t.v}</a>${CO_TEL?`<a class="co-w" href="https://wa.me/${CO_TEL}?text=${encodeURIComponent(t.m)}" target="_blank" rel="noopener">${t.w}</a>`:""}</div>`;
   };
   coPinta();
   const coObs=new MutationObserver(coPinta);

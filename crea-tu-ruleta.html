@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Crea tu ruleta · Creaciones Orozco</title>
-<meta name="claude:search" content="Creador de ruletas de regalos personalizadas de Creaciones Orozco. Eliges la ocasión, los colores y los premios, y pruebas la ruleta girando en una vista previa antes de pagar y recibir el enlace para compartir.">
+<title>Crea tu ruleta · Creaciones Orozco™</title>
+<meta name="claude:search" content="Creador de ruletas de regalos personalizadas de Creaciones Orozco™. Eliges la ocasión, los colores y los premios, y pruebas la ruleta girando en una vista previa antes de pagar y recibir el enlace para compartir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -94,7 +94,7 @@ dialog::backdrop{background:rgba(20,5,12,.6)}
 </head>
 <body>
 <canvas id="confeti" aria-hidden="true"></canvas>
-<header class="top"><span class="script">Creaciones Orozco</span><div class="pasos" aria-hidden="true"><i class="on" id="s1"></i><i id="s2"></i><i id="s3"></i></div></header>
+<header class="top"><span class="script">Creaciones Orozco™</span><div class="pasos" aria-hidden="true"><i class="on" id="s1"></i><i id="s2"></i><i id="s3"></i></div></header>
 
 <main>
   <section class="intro">
@@ -140,7 +140,7 @@ dialog::backdrop{background:rgba(20,5,12,.6)}
       </div>
       <button class="btn" id="girar">Girar la ruleta</button>
       <div class="gana" id="gana" aria-live="polite"><small>¡GANASTE!</small><b id="ganaTxt"></b></div>
-      <div class="firma">Hecho con 💛 por Creaciones Orozco · <a href="index.html" target="_blank" rel="noopener" style="color:inherit;position:relative;z-index:5">Ver más diseños</a></div>
+      <div class="firma">Hecho con 💛 por Creaciones Orozco™ · <a href="index.html" target="_blank" rel="noopener" style="color:inherit;position:relative;z-index:5">Ver más diseños</a></div>
     </div>
     <div class="nota">Muestra: la marca de agua «MUESTRA» desaparece al pagar, y tu ruleta queda lista para compartir por WhatsApp.</div>
   </section>
@@ -241,7 +241,7 @@ function confeti(n=120){
 pintarOcasiones();pintarTemas();actualizar();
 (document.fonts?document.fonts.ready:Promise.resolve()).then(dibujar);
 </script>
-<!-- Firma Creaciones Orozco -->
+<!-- Firma Creaciones Orozco™ -->
 <style>
 .co-firma{all:initial;display:block;box-sizing:border-box;width:100%;margin:32px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom,0px));background:#3F0F27;color:#FFF4F7;font:15px/1.5 "Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;position:relative;z-index:5;clear:both}
 .co-firma *{box-sizing:border-box}
@@ -262,12 +262,12 @@ pintarOcasiones();pintarTemas();actualizar();
   const CO_WEB="index.html";
   const coF=document.getElementById("coFirma");
   const coTx={
-    es:{h:"Hecho con cariño por",p:"Calendarios, tarjetas y cupones digitales para regalar o para tu negocio. ¿Quieres uno así?",v:"Ver más diseños →",w:"💬 Pedir por WhatsApp",m:"¡Hola! Vi una creación de Creaciones Orozco y quiero una 😊"},
-    en:{h:"Made with love by",p:"Digital calendars, cards and coupons for gifts or your business. Want one like this?",v:"See more designs →",w:"💬 Order on WhatsApp",m:"Hi! I saw a Creaciones Orozco design and I want one 😊"}
+    es:{h:"Hecho con cariño por",p:"Calendarios, tarjetas y cupones digitales para regalar o para tu negocio. ¿Quieres uno así?",v:"Ver más diseños →",w:"💬 Pedir por WhatsApp",m:"¡Hola! Vi una creación de Creaciones Orozco™ y quiero una 😊"},
+    en:{h:"Made with love by",p:"Digital calendars, cards and coupons for gifts or your business. Want one like this?",v:"See more designs →",w:"💬 Order on WhatsApp",m:"Hi! I saw a Creaciones Orozco™ design and I want one 😊"}
   };
   const coPinta=()=>{
     const t=coTx[(document.documentElement.lang||"es").slice(0,2)==="en"?"en":"es"];
-    coF.innerHTML=`<span class="co-h">${t.h}</span><span class="co-m">Creaciones Orozco</span><p class="co-p">${t.p}</p><div class="co-b"><a class="co-v" href="${CO_WEB}" target="_blank" rel="noopener">${t.v}</a>${CO_TEL?`<a class="co-w" href="https://wa.me/${CO_TEL}?text=${encodeURIComponent(t.m)}" target="_blank" rel="noopener">${t.w}</a>`:""}</div>`;
+    coF.innerHTML=`<span class="co-h">${t.h}</span><span class="co-m">Creaciones Orozco™</span><p class="co-p">${t.p}</p><div class="co-b"><a class="co-v" href="${CO_WEB}" target="_blank" rel="noopener">${t.v}</a>${CO_TEL?`<a class="co-w" href="https://wa.me/${CO_TEL}?text=${encodeURIComponent(t.m)}" target="_blank" rel="noopener">${t.w}</a>`:""}</div>`;
   };
   coPinta();
   const coObs=new MutationObserver(coPinta);
